@@ -1,0 +1,92 @@
+# ============================================================
+# Quantumult X 分流规则 · 广告/追踪拦截（红果短剧去广告 v2）
+# 策略：全部 reject
+# 2026-12-17 修订：删误 ban 域，补聚合广告网络
+# ============================================================
+
+# ------------------------------------------------------------
+# HOST-KEYWORD · 通用关键词（3 条）
+# ------------------------------------------------------------
+host-keyword, adservice
+host-keyword, adsdk
+host-keyword, adtrack
+
+# ------------------------------------------------------------
+# HOST-SUFFIX · 字节跳动 / 穿山甲 / 巨量引擎
+# ------------------------------------------------------------
+host-suffix, log.snssdk.com
+host-suffix, mon.snssdk.com
+host-suffix, vas-lf-x.snssdk.com
+host-suffix, track.toutiaoapi.com
+host-suffix, ad.toutiao.com
+host-suffix, ad.bytedance.com
+host-suffix, adx.bytedance.com
+host-suffix, csj.bytedance.com
+host-suffix, pglstatp-toutiao.com
+host-suffix, pangolin-sdk-toutiao.com
+host-suffix, pangolin-sdk-toutiao-b.com
+host-suffix, oceanengine.com
+
+# ------------------------------------------------------------
+# HOST-SUFFIX · 腾讯系 / 广点通
+# ------------------------------------------------------------
+host-suffix, ad.qq.com
+host-suffix, tracking.qq.com
+host-suffix, adstats.tencentmusic.com
+host-suffix, e.qq.com
+host-suffix, gdt.qq.com
+host-suffix, adsmind.gdtimg.com
+
+# ------------------------------------------------------------
+# HOST-SUFFIX · 阿里 / 友盟 / 阿里妈妈
+# ------------------------------------------------------------
+host-suffix, umeng.com
+host-suffix, umtrack.com
+host-suffix, tanx.com
+host-suffix, alimama.com
+host-suffix, mmstat.com
+# ⚠️ 含推送/APM，拦了可能影响 App 消息推送
+host-suffix, umeng.co
+host-suffix, umengcloud.com
+
+# ------------------------------------------------------------
+# HOST-SUFFIX · 百度
+# ------------------------------------------------------------
+host-suffix, adx.baidu.com
+host-suffix, mobads.baidu.com
+host-suffix, cpro.baidu.com
+host-suffix, pos.baidu.com
+
+# ------------------------------------------------------------
+# HOST-SUFFIX · 快手
+# ------------------------------------------------------------
+host-suffix, gdfp.kuaishou.com
+host-suffix, log-sdk.gifshow.com
+host-suffix, ad.partner.gifshow.com
+host-suffix, api.e.kuaishou.com
+host-suffix, ad.kuaishou.com
+host-suffix, adweb.kuaishou.com
+
+# ------------------------------------------------------------
+# HOST-SUFFIX · 海外广告网络 / 聚合
+# ------------------------------------------------------------
+host-suffix, app-measurement.com
+host-suffix, doubleclick.net
+host-suffix, googlesyndication.com
+host-suffix, sigmob.com
+host-suffix, mintegral.com
+host-suffix, unityads.unity3d.com
+host-suffix, applovin.com
+host-suffix, ironsource.com
+host-suffix, vungle.com
+host-suffix, chartboost.com
+host-suffix, inmobi.com
+
+# ------------------------------------------------------------
+# HOST-SUFFIX · 小说推广 / 借贷
+# ------------------------------------------------------------
+host-suffix, ad.qznovelvod.com
+host-suffix, ad-sign.byteimg.com
+host-suffix, daikuan.360.cn
+host-suffix, jinrong.360.cn
+host-suffix, xjietiao.com

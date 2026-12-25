@@ -1,0 +1,14 @@
+# QX 广告分流备份（2026-12-25）
+# 背景：QX 原有三份广告集叠加（AntiAD 273809 条 + 广告终结者 230381 条 + ban.list 54 条），
+# 2026-12-25 调整后只留 AntiAD，以下两条在 QX 中 enabled=false，备份于此，恢复时把行加回 [filter_remote] 并改 enabled=true。
+# 顺序：原位于 AntiAD 之后、AliPay 之前。
+
+[filter_remote]
+https://raw.githubusercontent.com/afdriu/rule/refs/heads/main/ban.list, tag=广告/追踪拦截, force-policy=reject, update-interval=172800, opt-parser=true, enabled=false
+https://raw.githubusercontent.com/Cats-Team/AdRules/main/qx.conf, tag=广告终结者, force-policy=reject, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Advertising.png, update-interval=86400, opt-parser=true, enabled=false
+
+# 来源核对（2026-12-25 抓取）：
+# 广告/追踪拦截 ban.list：92 行，3241 字节，54 条规则，sha256 75ce2ad36397f476969a40c706681c8252dd107ea8d1691db1453cd744f43bd7
+#   全文另存 backup/ban-20261225.list
+# 广告终结者 Cats-Team AdRules qx.conf：230383 行，9218717 字节，230381 条 host-suffix，sha256 46d8969e2daee3e00df24abfaadf865fd2b641807f349141136285cdf0a9bceb
+#   上游每日更新，全文不镜像，恢复时用上面原链接拉最新版。
