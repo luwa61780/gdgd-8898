@@ -1,0 +1,7 @@
+#!name = Advertising 广告规则
+#!desc = MagicRule Advertising 规则集（258702 条，2026-12-25 版），REJECT 拦截。含 11 条 URL-REGEX，需 MITM 解密对应域名才生效；本模块不添加 MITM 主机名，域名/IP 规则直接生效。
+#!author = 川普 (rules by MagicRule)
+
+[Rule]
+# MagicRule Advertising：DOMAIN/DOMAIN-SUFFIX/DOMAIN-KEYWORD/IP-CIDR/IP-ASN/URL-REGEX，整集 REJECT
+RULE-SET,https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_92f7f17d8451b74a.list, REJECT
