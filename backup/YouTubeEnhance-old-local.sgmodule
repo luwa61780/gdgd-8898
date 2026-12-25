@@ -1,0 +1,30 @@
+#!name = YouTube增强+繁中字幕
+#!desc = ZenmoFeiShi增强移植Shadowrocket + 繁中双语字幕
+#!author = 川普移植
+
+[Rule]
+AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
+
+[URL Rewrite]
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) https://$1$2$3 302
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) _ reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject-200
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$ _ reject-200
+
+[Script]
+yt.header = type=http-request,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$,engine=webview,script-path=yt-auto-header-v2-sr.js
+yt.request.player = type=http-request,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=-1,engine=webview,script-path=yt-auto-request-v2-sr.js
+yt.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=-1,engine=webview,script-path=yt-auto-request-v2-sr.js
+yt.request.video = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=-1,engine=webview,script-path=yt-auto-request-v2-sr.js
+yt.response = type=http-response,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=-1,engine=webview,script-path=yt-auto-response-v2-sr.js
+yt.response.init = type=http-response,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=-1,engine=webview,script-path=yt-auto-response-v2-sr.js
+yt.timedtext.hdr = type=http-request,pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(\?.*)?$,engine=webview,script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/YouTube-Bilingual-Subtitles-Surge@main/force_translate_request.js
+yt.timedtext.en = type=http-response,pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(?=\?)(?=.*subtype=Translate)(?=.*[?&]lang=en(?:[-_][^&]*)?(?:&|$)).*$,requires-body=true,max-size=-1,engine=webview,script-path=https://gist.githubusercontent.com/luwa61780/8fe1ccc324e77b6511192ee684abdc93/raw/a2ea794922b9d38f94d11883414e1a0eaf259c5e/Translate.response.youtube-fix-v50-en-ZH-HANT.bundle.js,argument="Type=Translate&Types=Translate&AutoCC=true&Position=Forward&Vendor=Google&ShowOnly=false&Languages%5B0%5D=AUTO&Languages%5B1%5D=ZH-HANT&LogLevel=WARN&Engine=auto"
+yt.timedtext.cjk = type=http-response,pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(?=\?)(?=.*subtype=Translate)(?=.*[?&]lang=(?:ja|ko)(?:[-_][^&]*)?(?:&|$)).*$,requires-body=true,max-size=-1,engine=webview,script-path=https://gist.githubusercontent.com/luwa61780/8fe1ccc324e77b6511192ee684abdc93/raw/89c243e1b9d88d08fef997556519939d2632ba4c/Translate.response.youtube-fix-v50-cjk-ZH-HANT.bundle.js,argument="Type=Translate&Types=Translate&AutoCC=true&Position=Forward&Vendor=Google&ShowOnly=false&Languages%5B0%5D=AUTO&Languages%5B1%5D=ZH-HANT&LogLevel=WARN&Engine=auto"
+yt.timedtext.other = type=http-response,pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(?=\?)(?=.*subtype=Translate)(?!.*[?&]lang=(?:en|ja|ko)(?:[-_][^&]*)?(?:&|$)).*$,requires-body=true,max-size=-1,engine=webview,script-path=https://gist.githubusercontent.com/luwa61780/8fe1ccc324e77b6511192ee684abdc93/raw/6eb7e025d0bc3f730df34b8007deb70ca34b2198/Translate.response.youtube-fix-v50-other-ZH-HANT.bundle.js,argument="Type=Translate&Types=Translate&AutoCC=true&Position=Forward&Vendor=Google&ShowOnly=false&Languages%5B0%5D=AUTO&Languages%5B1%5D=ZH-HANT&LogLevel=WARN&Engine=auto"
+
+[MITM]
+hostname = %APPEND% -redirector*.googlevideo.com,*.googlevideo.com,www.youtube.com,m.youtube.com,s.youtube.com,youtubei.googleapis.com,youtubei-att.googleapis.com
